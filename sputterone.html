@@ -992,24 +992,7 @@
     Confirm your email address to access the download.
     A confirmation page will open in a new tab.
 </p>
-
-                        <p
-                            id="sputterone-thank-you"
-                            class="sputterone-thank-you"
-                            hidden>
-
-                            Thank you! Your download should start
-                            automatically. If not,
-
-                            <a
-                                href="https://drive.google.com/uc?export=download&id=1p4VI-XdNiUpvp1mPDBYvV6QkRw7JLp3G">
-
-                                click here
-                            </a>.
-                        </p>
-
-                    </form>
-
+                   </form>
                 </div>
             </div>
 
@@ -1214,57 +1197,7 @@
         </div>
     </footer>
 
-    <!-- Download Script -->
-    <script>
-        const sputterOneDownloadUrl =
-            "https://drive.google.com/uc?export=download&id=1p4VI-XdNiUpvp1mPDBYvV6QkRw7JLp3G";
-
-        const sputterOneForm =
-            document.getElementById(
-                "sputterone-download-form"
-            );
-
-        const sputterOneThankYou =
-            document.getElementById(
-                "sputterone-thank-you"
-            );
-
-        sputterOneForm.addEventListener(
-            "submit",
-            async (event) => {
-                event.preventDefault();
-
-                if (!sputterOneForm.checkValidity()) {
-                    sputterOneForm.reportValidity();
-                    return;
-                }
-
-                try {
-                    await fetch(
-                        sputterOneForm.action,
-                        {
-                            method: "POST",
-                            body: new FormData(
-                                sputterOneForm
-                            ),
-                            mode: "no-cors"
-                        }
-                    );
-                } catch (error) {
-                    console.warn(
-                        "SputterOne registration form submission did not complete.",
-                        error
-                    );
-                }
-
-                sputterOneThankYou.hidden = false;
-                window.location.href =
-                    sputterOneDownloadUrl;
-            }
-        );
-    </script>
-
-    <script
+     <script
         type="module"
         src="js/main.js">
     </script>
